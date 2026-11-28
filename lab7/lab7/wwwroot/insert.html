@@ -1,0 +1,30 @@
+﻿<html lang="en">
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<body>
+    Title   :   <input type="text" id="myTitle"> <br>
+    Description : <input type="text" id="myDescription"> <br>
+    Price : <input type="text" id="myPrice"> <br>
+    <div id="res"></div>
+    <button type="button" onclick="savebook()">Add Phone</button>
+    <script>
+async function savebook() {
+    var ti = document.getElementById('myTitle').value;
+    var de = document.getElementById('myDescription').value;
+    var pr = parseFloat(document.getElementById('myPrice').value); // <-- Convert to a number
+
+    bk = { title: ti, description: de, price: pr }
+let options = {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify(bk)
+  }
+  let response = await fetch("http://localhost:5030/Book1",options);
+  let myTitle = await response.text();
+   Swal.fire({ icon: 'success', title: myTitle,showConfirmButton: false,timer: 3000 })
+
+}
+    </script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+﻿@model Lab3.Models.Client
+
+@{
+    ViewData["Title"] = "registration";
+}
+
+<h1>registration</h1>
+
+<h4>Client</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="registration">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+          
+            <div class="form-group">
+                <label asp-for="name" class="control-label"></label>
+                <input asp-for="name" class="form-control" />
+                <span asp-validation-for="name" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="age" class="control-label"></label>
+                <input asp-for="age" class="form-control" />
+                <span asp-validation-for="age" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="job" class="control-label"></label>
+                <input asp-for="job" class="form-control" />
+                <span asp-validation-for="job" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <div class="checkbox">
+                    <label> <input type="radio" asp-for="gender" value="male" /> Male</label>
+                </div>
+                <div class="checkbox">
+                    <label> <input type="radio" asp-for="gender" value="female" />Female</label>
+                </div>
+            </div>
+
+            <div class="form-group form-check">
+                <label class="form-check-label">
+                    <input class="form-check-input" asp-for="married" /> @Html.DisplayNameFor(model => model.married)
+                </label>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+

@@ -1,0 +1,28 @@
+﻿@model lab7.book1
+
+@{
+    ViewData["Title"] = "Add Book";
+}
+
+<h2>Add a New Book</h2>
+
+@if (ViewBag.Message != null)
+{
+    <div class="alert alert-success">@ViewBag.Message</div>
+}
+
+<form asp-action="Create" method="post">
+    <div class="mb-3">
+        <label class="form-label">Title</label>
+        <input asp-for="title" class="form-control" required />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Description</label>
+        <input asp-for="description" class="form-control" required />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Price</label>
+        <input asp-for="price" type="number" class="form-control" required />
+    </div>
+    <button type="submit" class="btn btn-primary">Add Book</button>
+</form>

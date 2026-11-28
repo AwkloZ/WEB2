@@ -1,0 +1,55 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Lab9.MainPage">
+
+    <StackLayout  >
+        <Label x:Name="lbl" IsVisible="false" />
+        <Entry x:Name="txt1" Placeholder="Title" Keyboard="Text" />
+        <Entry x:Name="txt2" Placeholder="Description" Keyboard="Text" />
+        <DatePicker     x:Name ="dpick"  />
+        <TimePicker    x:Name="tpick" />
+        <Button Text="Add Appointment" x:Name ="btn1" Clicked="add_Clicked" Margin="20"  BackgroundColor="Green" TextColor="White"/>
+        <Button Text="update Appointment" x:Name ="btn2" Clicked="update_Clicked2" Margin="20"  BackgroundColor="Orange" TextColor="White" IsVisible="false"/>
+        <ListView  HasUnevenRows="true" x:Name="myListView" SelectionMode="None">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <ViewCell>
+                        <SwipeView>
+                            <SwipeView.RightItems>
+                                
+                                <SwipeItems>
+                                    <SwipeItem Text="Edit" 
+                                             Invoked="SwipeItem_Invoked_1"
+                                             IconImageSource="refresh.svg"
+                                         BackgroundColor="Blue"/>
+                                    <SwipeItem Text="Delete" 
+                                             Invoked="SwipeItem_Invoked_2"
+                                             IconImageSource="trash.svg"
+                                         BackgroundColor="LightPink" />
+                                </SwipeItems>
+                            </SwipeView.RightItems>
+
+                            <Grid Grid.RowDefinitions= "*,*,*,*"  >
+
+                                <Image Grid.Column="0" 
+           Source="calendar.png" 
+           WidthRequest="25" 
+           HeightRequest="25"
+           VerticalOptions="Center" 
+           HorizontalOptions="Center" />
+
+                                <Label Text="{Binding Title}" FontAttributes="Bold" />
+                                <Label Grid.Row="1" Text="{Binding Description}" FontAttributes="Italic"/>
+                                <Label Grid.Row="2" Text="{Binding Day, StringFormat='{0:dd, MM, yyyy}'}" TextColor="Blue"/>
+                                <Label Grid.Row="3" Text="{Binding Time, StringFormat='at {0}'}" TextColor="Blue"/>
+                            </Grid>
+                        </SwipeView>
+                    </ViewCell>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+    </StackLayout>
+
+
+</ContentPage>
