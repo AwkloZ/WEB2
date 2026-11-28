@@ -1,0 +1,25 @@
+@model IEnumerable<lab4.Models.book>
+@{
+    Layout = "~/Views/Shared/_Layout1.cshtml";
+    ViewData["Title"] = "Slider";
+    bool first = true;
+}
+
+<div id="bookSlider" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-inner text-center">
+        @foreach (var item in Model)
+        {
+            <div class="carousel-item @(first ? "active" : "")">
+                <img src="~/images/@item.imgfile" height="300" />
+                <h5>@item.title</h5>
+            </div>
+            first = false;
+        }
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#bookSlider" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon bg-dark"></span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#bookSlider" data-bs-slide="next">
+        <span class="carousel-control-next-icon bg-dark"></span>
+    </button>
+</div>

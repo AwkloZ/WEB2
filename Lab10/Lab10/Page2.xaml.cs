@@ -25,16 +25,16 @@ public partial class Page2 : ContentPage
     }
     private void Button_Clicked_1(object sender, EventArgs e)
     {
-        SqlConnection con = new SqlConnection("Data Source=(LocalDB)\\MSSQLLocalDB;AttachDbFilename=C:\\Users\\hp\\Documents\\FinalProject.mdf;Integrated Security=True;Connect Timeout=30;Encrypt=True");
+        SqlConnection con = new SqlConnection("Data Source=.\\SQLEXPRESS;Initial Catalog=LabsDB;Integrated Security=True;TrustServerCertificate=True");
         string sql = "";
         string custname = Preferences.Get("Name", " "); // login Local Storage  - Preferences
-        sql = "insert into orders (custname,orderdate,total) values ( '" + custname + "' , '" + DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") + "', '0' )";
+        sql = "insert into bookorder (custname,orderdate,total) values ( '" + custname + "' , '" + DateTime.Today.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture) + "', '0' )";
         con.Open();
         SqlCommand comm = new SqlCommand(sql, con);
         comm.ExecuteNonQuery();
         con.Close();
 
-        sql = "select * from orders  where custname= '" + custname + "'  order by id desc ";
+        sql = "select * from bookorder  where custname= '" + custname + "'  order by id desc ";
         int ordid = 0;
         comm = new SqlCommand(sql, con);
         con.Open();
@@ -56,7 +56,7 @@ public partial class Page2 : ContentPage
                 con.Open();
                 comm.ExecuteNonQuery();
                 con.Close();
-                sql = "UPDATE items  SET quantity  = quantity - '" + book.quant + "'  where  name ='" + book.Title + "' ";
+                sql = "UPDATE book  SET bookquantity  = bookquantity - '" + book.quant + "'  where  title ='" + book.Title + "' ";
                 comm = new SqlCommand(sql, con);
                 con.Open();
                 comm.ExecuteNonQuery();
@@ -64,7 +64,7 @@ public partial class Page2 : ContentPage
                 tot = tot + (book.quant * book.Price);
             }
         }
-        sql = "UPDATE orders  SET total  = '" + tot + "'   where  Id ='" + ordid + "' ";
+        sql = "UPDATE bookorder  SET total  = '" + tot + "'   where  Id ='" + ordid + "' ";
         comm = new SqlCommand(sql, con);
         con.Open();
         comm.ExecuteNonQuery();

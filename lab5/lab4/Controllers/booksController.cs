@@ -110,6 +110,11 @@ namespace lab4.Controllers
             return View(await _context.book.ToListAsync());
         }
 
+        public async Task<IActionResult> Slider()
+        {
+            return View(await _context.book.ToListAsync());
+        }
+
 
         // GET: books/Edit/5
         public async Task<IActionResult> Edit(int? id)

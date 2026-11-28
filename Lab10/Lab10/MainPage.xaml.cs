@@ -18,13 +18,9 @@ using System.Text;
 
         private void Button_Clicked(object sender, EventArgs e) // login button
         {
-        SqlConnection con = new SqlConnection("Data Source=(LocalDB)\\MSSQLLocalDB;AttachDbFilename=C:\\Users\\hp\\Documents\\FinalProject.mdf;Integrated Security=True;Connect Timeout=30;Encrypt=True");
+        SqlConnection con = new SqlConnection("Data Source=.\\SQLEXPRESS;Initial Catalog=LabsDB;Integrated Security=True;TrustServerCertificate=True");
         String sql;
-        MD5 md5 = new MD5CryptoServiceProvider();
-        string pass = Encoding.ASCII.GetString(md5.ComputeHash(ASCIIEncoding.Default.GetBytes(txt2.Text)));
-
-
-        sql = "SELECT * FROM usersaccounts where name ='"+ txt1.Text +"' and pass = '"+ txt2.Text +"' ";
+        sql = "SELECT * FROM usertable where username = '" + txt1.Text + "'  and userpass = '" + txt2.Text + "' ";
         SqlCommand comm = new SqlCommand(sql, con);
         con.Open();
         SqlDataReader reader = comm.ExecuteReader();

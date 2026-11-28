@@ -31,7 +31,7 @@ namespace lab9_2
             BookCata current = (e.CurrentSelection.FirstOrDefault() as BookCata);
 
             List<Book> Books = new List<Book>();
-            SqlConnection con = new SqlConnection("Data Source=(LocalDB)\\MSSQLLocalDB;AttachDbFilename=C:\\Users\\hp\\Documents\\Lab3.mdf;Integrated Security=True;Connect Timeout=30;Encrypt=True");
+            SqlConnection con = new SqlConnection("Data Source=.\\SQLEXPRESS;Initial Catalog=LabsDB;Integrated Security=True;TrustServerCertificate=True");
             String sql;
             sql = "SELECT * FROM book where category = '" + current.cata + "'";
             SqlCommand comm = new SqlCommand(sql, con);
@@ -54,12 +54,13 @@ namespace lab9_2
         private void myListView_ItemSelected(object sender, SelectedItemChangedEventArgs e)
         {
             Book selectedBook = e.SelectedItem as Book;
+            if (selectedBook == null) return;
 
-            SqlConnection con = new SqlConnection("Data Source=(LocalDB)\\MSSQLLocalDB;AttachDbFilename=C:\\Users\\hp\\Documents\\Lab3.mdf;Integrated Security=True;Connect Timeout=30;Encrypt=True");
+            SqlConnection con = new SqlConnection("Data Source=.\\SQLEXPRESS;Initial Catalog=LabsDB;Integrated Security=True;TrustServerCertificate=True");
             string sql;
             //  string custname = Preferences.Get("cust_name", "Unknown"); // login Local Storage  - Preferences
             string custname = "ali";// should be assigned at login 
-            sql = "insert into bookorder (custname,orderdate,total) values ( '" + custname + "' , '" + DateTime.Today + "', '" + selectedBook.Price + "' )";
+            sql = "insert into bookorder (custname,orderdate,total) values ( '" + custname + "' , '" + DateTime.Today.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture) + "', '" + selectedBook.Price + "' )";
             SqlCommand comm = new SqlCommand(sql, con);
             con.Open();
             comm.ExecuteNonQuery();

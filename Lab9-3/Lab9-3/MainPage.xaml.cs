@@ -28,10 +28,10 @@ namespace Lab9_3
             {
                 if (pizza.quant > 0) tot = tot + (pizza.quant * pizza.Price);
             }
-            SqlConnection con = new SqlConnection("Data Source=(LocalDB)\\MSSQLLocalDB;AttachDbFilename=C:\\Users\\hp\\Documents\\Lab3.mdf;Integrated Security=True;Connect Timeout=30;Encrypt=True");
+            SqlConnection con = new SqlConnection("Data Source=.\\SQLEXPRESS;Initial Catalog=LabsDB;Integrated Security=True;TrustServerCertificate=True");
             string sql = "";
             string custname = "Aiman";
-            sql = "insert into porder (custname,orderdate,total) values ( '" + custname + "' , '" + DateTime.Today + "', '" + tot + "'  )";
+            sql = "insert into porder (custname,orderdate,total) values ( '" + custname + "' , '" + DateTime.Today.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture) + "', '" + tot + "'  )";
             con.Open();
             SqlCommand comm = new SqlCommand(sql, con);
             comm.ExecuteNonQuery();
