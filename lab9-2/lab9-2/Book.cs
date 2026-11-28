@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace lab9_2
 {
-    internal class Book
+    public class Book
     {
         public int Id { get; set; }
         public string Title { get; set; }

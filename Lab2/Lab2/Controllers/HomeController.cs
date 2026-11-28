@@ -25,14 +25,14 @@ namespace Lab2.Controllers
             return View();
         }
         [HttpPost]
-        public IActionResult adduser(string fname, string lname , int age, string education, string gender, bool married)
+        public IActionResult adduser(string fname, string lname, string email, string education, string gender, bool married)
         {
-            string mg = fname + " " + lname;
-            mg += age + " ";
+            string mg = fname + " " + lname + " ";
+            mg += email + " ";
             mg += education + " ";
             mg += gender + " ";
             mg += "Married: " + married;
-            ViewData["Message"] = mg;
+            ViewData["detail"] = mg;
             return View();
         }
 

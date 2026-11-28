@@ -38,7 +38,7 @@ namespace lab4.Controllers
             ViewBag.Catag = li;
 
 
-            var bkItems = await _context.book.FromSqlRaw("select * from book where title LIKE '%" + s + "%' ").ToListAsync();
+            var bkItems = await _context.book.FromSqlRaw("select * from book where info LIKE '%" + s + "%' ").ToListAsync();
             return View(bkItems);
         }
 

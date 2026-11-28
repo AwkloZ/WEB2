@@ -110,6 +110,7 @@ namespace Lab3.Controllers
         }
 
 
+        [HttpPost]
         public IActionResult Registration([Bind("name,age,job,gender,married")] Client cli)
         {
             var builder = WebApplication.CreateBuilder();

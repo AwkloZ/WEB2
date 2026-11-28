@@ -41,8 +41,9 @@ namespace lab9_2
             {
                 Books.Add(new Book
                 {
+                    Id = (int)reader["Id"],
                     Title = (string)reader["title"],
-                    Price = (int)reader["price"],
+                    Price = Convert.ToInt32(reader["price"]),
                     ImageUrl = (string)reader["imgfile"]
                 });
             }
@@ -64,6 +65,7 @@ namespace lab9_2
             comm.ExecuteNonQuery();
 
             sql = "UPDATE book  SET bookquantity  = bookquantity - 1  where  Id ='" + selectedBook.Id + "' ";
+            comm = new SqlCommand(sql, con);
             comm.ExecuteNonQuery();
             con.Close();
             DisplayAlert("Alert", "Thank you for Purchasing " + selectedBook.Title + " You need to pay " + selectedBook.Price, "OK");

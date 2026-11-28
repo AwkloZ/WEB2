@@ -15,8 +15,8 @@ namespace lab_1.Controllers
 
         public IActionResult Index()
         {
-            ViewData["xx"] = 20;
-            ViewBag.yy = 30;
+            ViewData["xx"] = 66;
+            ViewBag.yy = 77;
             return View();
         }
 

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+</head>
+<body>
+    Title: <input type="text" id="myti"> <br>
+    price: <div id="res"></div>
+    <button type="button" onclick="getbook()">Request book</button>
+
+    <script>
+async function getbook() {
+
+var nn =  document.getElementById('myti').value;
+var qUrl = "http://localhost:21950/Book/"+nn;
+
+  let response = await fetch(qUrl);
+    let myText = await response.json();
+    document.getElementById("res").innerHTML = myText.title + " price is "+ myText.price;
+}
+    </script>
+</body>
+</html>

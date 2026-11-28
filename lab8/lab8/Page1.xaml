@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="lab8.Page1"
+             Title="Page1">
+    
+    <VerticalStackLayout>
+
+        <Image Source="book1.jpg" HorizontalOptions="Center" HeightRequest="100"/>
+        
+        <Label Text="Hussam project" HorizontalOptions="Center" TextColor="Brown"  />
+
+        <Entry Placeholder="username" x:Name="txt1" Keyboard="Email" />
+        <Entry Placeholder="password" x:Name="txt2" IsPassword="True" />
+        <Label Text=" Enter your date birth" />
+        <DatePicker x:Name="dpick" />
+        <Picker x:Name="picker" Title="Select sepcilization">
+            <Picker.ItemsSource>
+                <x:Array Type="{x:Type x:String}">
+                    <x:String>CS</x:String>
+                    <x:String>IS</x:String>
+                    <x:String>CE</x:String>
+                </x:Array>
+            </Picker.ItemsSource>
+        </Picker>
+
+        
+            <Button Text="Register" Clicked="Button_Clicked" HorizontalOptions="FillAndExpand" BackgroundColor="gray" TextColor="White" />
+        
+        <Label Text="Terms and Conditions" TextColor="Gray" HorizontalOptions="Center" VerticalOptions="EndAndExpand" />
+       
+
+    </VerticalStackLayout>
+</ContentPage>
